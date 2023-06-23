@@ -43,7 +43,10 @@ Quick overview:
   * **`AXBM`**: digest of the uncompressed content of `AppxBlockMap.xml`
   * **`AXCD`**: digest of the central directory. The central directory is hashed completely from the first entry to the end of the file **after** `[Content_Types].xml` is modified and **before the signature is added** to the file, even if it's altered after adding the signature (which means that the signature verification process involves rewriting the central directory as if it didn't contain the signature, this involves changing the number of entries, size and offsets in the end of central directory records).
 
-* The hash algorithm used for the signature must match the algorithm defined in the `AppxBlockMap.xml` entry (as an URI in the `HashMethod` attribute of the root `BlockMap` element, see [MSIX package signing](https://docs.microsoft.com/en-us/windows/msix/package/sign-app-package-using-signtool#using-signtool)).
+* The hash algorithm used for the signature must match the algorithm defined in the `AppxBlockMap.xml` entry (as an URI in the `HashMethod` attribute of the root `BlockMap` element, see [MSIX package signing](https://docs.microsoft.com/en-us/windows/msix/package/sign-app-package-using-signtool#using-signtool)). The values allowed are:
+  * SHA-256: http://www.w3.org/2001/04/xmlenc#sha256
+  * SHA-384: http://www.w3.org/2001/04/xmldsig-more#sha384
+  * SHA-512: http://www.w3.org/2001/04/xmlenc#sha512
 * The app manifest publisher name (CN=Contoso) must match the subject name of the signing certificate (CN=Contoso, C=US) (see * https://learn.microsoft.com/en-us/windows/msix/package/signing-known-issues). This means only the publisher of the package can sign it, unlike other file formats.
 
 
