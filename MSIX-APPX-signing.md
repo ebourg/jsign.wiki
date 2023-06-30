@@ -28,6 +28,10 @@ Quick overview:
   * `4BDFC50A-07CE-E24D-B76E-23C839A09FD1` for a package (`.appx` or `.msix`)
   * `B3585F0F-DEAA-9A4B-A434-95742D92ECEB` for a bundle (`.appxbundle` or `.msixbundle`)
 
+* Packages and bundles can be differentiated by their content:
+  * package have an `AppxManifest.xml` file
+  * bundles have an `AppxBundleManifest.xml` file
+
 * The digest in the spcIndirectDataContext structure is a concatenation of several digests. It starts with a header `APPX` and is followed by 4 or 5 names of 4 bytes in a specific order, followed by a hash (see the [DigestName](https://github.com/microsoft/msix-packaging/blob/8395c165960e093f7a2d09fe39ee5a4a9e582d10/src/inc/internal/AppxSignature.hpp#L35) enum). The length of the hash depends on the algorithm defined in `AppxBlockMap.xml` (32 bytes for SHA-256, 48 bytes for SHA-384 and 64 bytes for SHA-512). With SHA-256 the spcIndirectDataContext structure looks like this:
 
 ```
