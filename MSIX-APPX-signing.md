@@ -48,6 +48,7 @@ Quick overview:
   * **`AXCT`**: digest of the uncompressed content of `[ContentTypes].xml`
   * **`AXBM`**: digest of the uncompressed content of `AppxBlockMap.xml`
   * **`AXCD`**: digest of the central directory. The central directory is hashed completely from the first entry to the end of the file **after** `[Content_Types].xml` is modified and **before the signature is added** to the file, even if it's altered after adding the signature (which means that the signature verification process involves rewriting the central directory as if it didn't contain the signature, this involves changing the number of entries, size and offsets in the end of central directory records).
+  * **`AXCI`**: digest of the uncompressed content of `AppxMetadata/CodeIntegrity.cat`, only if the package contains this file.
 
 * The app manifest publisher name (CN=Contoso) must match the subject name of the signing certificate (CN=Contoso, C=US) (see * https://learn.microsoft.com/en-us/windows/msix/package/signing-known-issues). This means only the publisher of the package can sign it, unlike other file formats.
 
