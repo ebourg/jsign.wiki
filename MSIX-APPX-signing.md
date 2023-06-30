@@ -28,7 +28,7 @@ Quick overview:
   * `4BDFC50A-07CE-E24D-B76E-23C839A09FD1` for a package (`.appx` or `.msix`)
   * `B3585F0F-DEAA-9A4B-A434-95742D92ECEB` for a bundle (`.appxbundle` or `.msixbundle`)
 
-* The digest in the spcIndirectDataContext structure is a concatenation of several digests. It starts with a header `APPX` and is followed by 4 or 5 names of 4 bytes followed by a hash (see the [DigestName](https://github.com/microsoft/msix-packaging/blob/8395c165960e093f7a2d09fe39ee5a4a9e582d10/src/inc/internal/AppxSignature.hpp#L35) enum). The length of the hash depends on the algorithm defined in `AppxBlockMap.xml` (32 bytes for SHA-256, 48 bytes for SHA-384 and 64 bytes for SHA-512). With SHA-256 the spcIndirectDataContext structure looks like this:
+* The digest in the spcIndirectDataContext structure is a concatenation of several digests. It starts with a header `APPX` and is followed by 4 or 5 names of 4 bytes in a specific order, followed by a hash (see the [DigestName](https://github.com/microsoft/msix-packaging/blob/8395c165960e093f7a2d09fe39ee5a4a9e582d10/src/inc/internal/AppxSignature.hpp#L35) enum). The length of the hash depends on the algorithm defined in `AppxBlockMap.xml` (32 bytes for SHA-256, 48 bytes for SHA-384 and 64 bytes for SHA-512). With SHA-256 the spcIndirectDataContext structure looks like this:
 
 ```
 00000000 41 50 50 58 41 58 50 43 FC AB FD 6D E4 B9 CA 86 APPXAXPCü«ýmä¹Ê.
@@ -43,7 +43,7 @@ Quick overview:
 00000090 75 F2 CF 3A                                     uòÏ:
 ```
 
-* These partial digests are computed as follows:
+* These partial digests are computed as follows (and in this order):
   * **`AXPC`**: digest of the file records, i.e. from offset 0 to the last byte before the first central directory file header. When verifying a signed file, the `AppxSignature.p7x` entry must be skipped.
   * **`AXCT`**: digest of the uncompressed content of `[ContentTypes].xml`
   * **`AXBM`**: digest of the uncompressed content of `AppxBlockMap.xml`
