@@ -1,8 +1,11 @@
 
 Quick overview:
 * The format is zip based, with some restrictions (only STORED and DEFLATED compression methods are supported, multi volume archives are not allowed).
+
 * The extension is either `.appx`, `.msix`, `.appxbundle` or `.msixbundle`.
+
 * The signature is an entry named `AppxSignature.p7x`, it consists in a PKCS#7 signedData ASN.1 structure prefixed by `PKCX`.
+
 * The package contains a `[Content_Types].xml` file which must be modified with an extra entry for the `AppxSignature.p7x` file: 
 
 ```
@@ -20,9 +23,11 @@ Quick overview:
   * SHA-256: http://www.w3.org/2001/04/xmlenc#sha256
   * SHA-384: http://www.w3.org/2001/04/xmldsig-more#sha384
   * SHA-512: http://www.w3.org/2001/04/xmlenc#sha512
+
 * The spcSipInfoObjID version is `0x01010000` and the UUID is:
   * `4BDFC50A-07CE-E24D-B76E-23C839A09FD1` for a package (`.appx` or `.msix`)
   * `B3585F0F-DEAA-9A4B-A434-95742D92ECEB` for a bundle (`.appxbundle` or `.msixbundle`)
+
 * The digest in the spcIndirectDataContext structure is a concatenation of several digests. It starts with a header `APPX` and is followed by 4 or 5 names of 4 bytes followed by a hash (see the [DigestName](https://github.com/microsoft/msix-packaging/blob/8395c165960e093f7a2d09fe39ee5a4a9e582d10/src/inc/internal/AppxSignature.hpp#L35) enum). The length of the hash depends on the algorithm defined in `AppxBlockMap.xml` (32 bytes for SHA-256, 48 bytes for SHA-384 and 64 bytes for SHA-512). With SHA-256 the spcIndirectDataContext structure looks like this:
 
 ```
@@ -44,9 +49,9 @@ Quick overview:
   * **`AXBM`**: digest of the uncompressed content of `AppxBlockMap.xml`
   * **`AXCD`**: digest of the central directory. The central directory is hashed completely from the first entry to the end of the file **after** `[Content_Types].xml` is modified and **before the signature is added** to the file, even if it's altered after adding the signature (which means that the signature verification process involves rewriting the central directory as if it didn't contain the signature, this involves changing the number of entries, size and offsets in the end of central directory records).
 
-
 * The app manifest publisher name (CN=Contoso) must match the subject name of the signing certificate (CN=Contoso, C=US) (see * https://learn.microsoft.com/en-us/windows/msix/package/signing-known-issues). This means only the publisher of the package can sign it, unlike other file formats.
 
+* When signing a bundle, signtool also signs the embedded packages. However when the bundle signature is verified, the package signatures aren't checked. So a signed bundle could contain unsigned packages and still be valid.
 
 ## Resources
 
