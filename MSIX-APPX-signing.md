@@ -58,6 +58,8 @@ Quick overview:
 
 * When signing a bundle, signtool also signs the embedded packages. However when the bundle signature is verified, the package signatures aren't checked. So a signed bundle could contain unsigned packages and still be valid.
 
+* A bundle and its embedded packages must all use the same hash algorithm in their respective `AppxBlockMap.xml` file.
+
 ## Resources
 
 ### Documentation
