@@ -19,10 +19,12 @@ Quick overview:
   <Override PartName="/AppxSignature.p7x" ContentType="application/vnd.ms-appx.signature" />
 </Types>
 ```
-* The hash algorithm must match the algorithm defined in the `AppxBlockMap.xml` entry (as an URI in the `HashMethod` attribute of the root `BlockMap` element, see [MSIX package signing](https://docs.microsoft.com/en-us/windows/msix/package/sign-app-package-using-signtool#using-signtool)). The values allowed are:
+* signtool requires the hash algorithm to match the algorithm defined in the `AppxBlockMap.xml` entry (as an URI in the `HashMethod` attribute of the root `BlockMap` element, see [MSIX package signing](https://docs.microsoft.com/en-us/windows/msix/package/sign-app-package-using-signtool#using-signtool)). The values allowed are:
   * SHA-256: http://www.w3.org/2001/04/xmlenc#sha256
   * SHA-384: http://www.w3.org/2001/04/xmldsig-more#sha384
   * SHA-512: http://www.w3.org/2001/04/xmlenc#sha512
+
+  But when the signature is verified this requirement isn't checked (at least on Windows 10).
 
 * The spcSipInfoObjID version is `0x01010000` and the UUID is:
   * `4BDFC50A-07CE-E24D-B76E-23C839A09FD1` for a package (`.appx` or `.msix`)
