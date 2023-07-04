@@ -50,7 +50,7 @@ Quick overview:
 ```
 
 * These partial digests are computed as follows (and in this order):
-  * **`AXPC`**: digest of the file records, i.e. from offset 0 to the last byte before the first central directory file header. When verifying a signed file, the `AppxSignature.p7x` entry must be skipped.
+  * **`AXPC`**: digest of the file records, i.e. from offset 0 to the last byte before the first central directory file header. The records must be hashed in the order of the central directory (which may not be sorted by offset). When verifying a signed file, the `AppxSignature.p7x` entry must be skipped.
   * **`AXCT`**: digest of the uncompressed content of `[ContentTypes].xml`
   * **`AXBM`**: digest of the uncompressed content of `AppxBlockMap.xml`
   * **`AXCD`**: digest of the central directory. The central directory is hashed completely from the first entry to the end of the file **after** `[Content_Types].xml` is modified and **before the signature is added** to the file, even if it's altered after adding the signature (which means that the signature verification process involves rewriting the central directory as if it didn't contain the signature, this involves changing the number of entries, size and offsets in the end of central directory records).
