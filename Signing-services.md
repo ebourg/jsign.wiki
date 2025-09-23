@@ -29,14 +29,14 @@ https://techcommunity.microsoft.com/t5/security-compliance-and-identity/trusted-
 * **Premium**: $99/month for 100000  signatures, and then $0.005 per signature. 10 certificates
 * Automatic certificate renewal
 * Supported by Jsign
-
+* Not compatible with jarsigner (root certificate not recognized, see https://github.com/openjdk/jdk/pull/23360)
 
 ### Certum
 
 https://shop.certum.eu/data-safety/code-signing-certificates.html
 
 * OV Open Source: 49€/year, 5000 signatures/month
-* OV: 189€/year, 5000 signatures/month
+* OV: 209€/year, 5000 signatures/month
 * EV: 379€/year, 5000 signatures/month
 * Not supported by Jsign
 
@@ -45,8 +45,8 @@ https://shop.certum.eu/data-safety/code-signing-certificates.html
 
 https://www.digicert.com/signing/compare-code-signing-certificates
 
-* OV: $65/month for 1000 signatures per year
-* EV: $83/month for 1000 signatures per year
+* OV: $69/month for 1000 signatures per year
+* EV: $89/month for 1000 signatures per year
 * Certificate stored online
 * Supported by Jsign
 
@@ -83,5 +83,5 @@ https://www.oracle.com/cloud/price-list/#key-management
 https://www.ssl.com/guide/esigner-pricing-for-code-signing/
 
 * OV: $20/month for 20 signatures (or $180/year), and then $1 per signature.
-* EV: $10/month for 10 signatures (or $900/year), and the $10 per signature
+* EV: $100/month for 10 signatures (or $900/year), and the $10 per signature
 * Supported by Jsign
