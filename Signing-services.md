@@ -30,6 +30,8 @@ https://techcommunity.microsoft.com/t5/security-compliance-and-identity/trusted-
 * Automatic certificate renewal
 * Supported by Jsign
 * Not compatible with jarsigner (root certificate not recognized, see https://github.com/openjdk/jdk/pull/23360)
+* No EV certificates
+* Only for 3+ years old US & Canada organizations
 
 ### Certum
 
